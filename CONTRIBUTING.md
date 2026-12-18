@@ -10,7 +10,7 @@ cd caseguard
 npm start    # http://localhost:5173
 ```
 
-Node.js 20+ is enough. There are no dependencies to install.
+Node.js 22+ is enough. There are no dependencies to install.
 
 ## Before opening a pull request
 

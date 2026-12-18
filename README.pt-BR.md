@@ -48,7 +48,7 @@ Times de Suporte, Trust & Safety e FinCrime trabalham do mesmo jeito: **uma fila
 
 ## Como rodar
 
-Requer Node.js 20+ (só para o servidor local e os testes; o app em si é estático).
+Requer Node.js 22+ (só para o servidor local e os testes; o app em si é estático).
 
 ```bash
 git clone https://github.com/timtou15/caseguard.git
@@ -63,7 +63,7 @@ Não precisa de `npm install`: o projeto não tem dependências.
 ## Qualidade
 
 - **32 testes unitários**, 99% de cobertura de linhas do motor.
-- **CI a cada push** (GitHub Actions, Node 20 e 22) e **deploy contínuo** no GitHub Pages.
+- **CI a cada push** (GitHub Actions, Node 22 e 24) e **deploy contínuo** no GitHub Pages.
 - **Verificação de i18n:** os dois idiomas precisam ter exatamente as mesmas 470+ chaves.
 - **Acessibilidade:** landmarks semânticos, link "pular para o conteúdo", controles com rótulo, foco visível e `prefers-reduced-motion`.
 

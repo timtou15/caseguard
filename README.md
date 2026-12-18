@@ -116,7 +116,7 @@ caseguard/
 
 ## Running locally
 
-Requires Node.js 20+ (only for the dev server and tests; the app itself is static).
+Requires Node.js 22+ (only for the dev server and tests; the app itself is static).
 
 ```bash
 git clone https://github.com/timtou15/caseguard.git
@@ -132,7 +132,7 @@ No `npm install` is needed: the project has zero dependencies.
 ## Quality
 
 - **32 unit tests**, 99% line coverage of the engine (`npm run test:coverage`).
-- **CI on every push** (GitHub Actions, Node 20 and 22): tests + i18n/syntax gate.
+- **CI on every push** (GitHub Actions, Node 22 and 24): tests + i18n/syntax gate.
 - **Continuous deployment** to GitHub Pages.
 - **i18n gate:** both languages must have exactly the same 470+ keys and placeholders.
 - **Accessibility:** semantic landmarks, skip link, labelled controls, `aria-sort`, `aria-current`, focus styles, `prefers-reduced-motion`.
