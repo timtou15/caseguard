@@ -1,0 +1,28 @@
+{
+  "name": "caseguard",
+  "version": "1.0.0",
+  "description": "Support & risk operations console: case queue with SLA tracking, explainable AML/KYC risk engine, sanctions screening, QA calibration and audit trail.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Luiz Carlos Gomes Cabral",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage \"tests/*.test.js\"",
+    "check": "node scripts/check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "customer-support",
+    "trust-and-safety",
+    "aml",
+    "kyc",
+    "fincrime",
+    "sla",
+    "operations",
+    "vanilla-js"
+  ]
+}
