@@ -4,6 +4,8 @@ import { computeDashboard, isOpen } from '../engine/metrics.js';
 import { slaStatus, formatDuration } from '../engine/sla.js';
 import { getState, agents, caseRisk, customerById } from '../store.js';
 import { t } from '../i18n.js';
+import { riskShield } from '../ui/shield.js';
+import { navigate } from '../router.js';
 
 const DAYS = 14;
 
@@ -65,13 +67,7 @@ export function renderDashboard() {
     .map(([type, value]) => ({ label: t(`type.${type}`), value }));
 
   return h('div', { class: 'page' },
-    h('header', { class: 'page__header' },
-      h('div', null,
-        h('h1', { class: 'page__title' }, t('dashboard.title')),
-        h('p', { class: 'page__subtitle' }, t('dashboard.subtitle', { days: DAYS })),
-      ),
-      h('a', { class: 'btn btn--primary', href: '#/queue' }, icon('queue'), t('dashboard.openQueue')),
-    ),
+    commandBand(open, riskCounts),
 
     h('div', { class: 'kpi-grid' }, KPIS.map((def) => kpiCard(def, current, model.previous))),
 
@@ -139,6 +135,32 @@ export function renderDashboard() {
       ),
     )),
   );
+}
+
+const LEVEL_TONE = { low: 'success', medium: 'warning', high: 'orange', critical: 'danger' };
+
+/** The state of the operation in one sentence, beside the live risk shield. */
+function commandBand(open, counts) {
+  const tip = h('div', { class: 'webgl-tip', hidden: true });
+  const shield = riskShield(open.map((c) => ({ id: c.id, subject: c.subject, level: caseRisk(c).level })), {
+    onPick: (c) => navigate(`#/case/${c.id}`),
+    onHover: (hit) => {
+      tip.hidden = !hit;
+      if (!hit) return;
+      tip.replaceChildren(h('span', { class: `mono tone-${LEVEL_TONE[hit.item.level]}` }, `${hit.item.id} · ${t(`risk.level.${hit.item.level}`)}`), h('strong', null, hit.item.subject));
+      Object.assign(tip.style, { left: `${hit.x}px`, top: `${hit.y}px` });
+    },
+  });
+  return h('section', { class: 'command' },
+    h('div', { class: 'command__text' },
+      h('h1', { class: 'command__title' }, t('dashboard.headOpen', { n: open.length }), ' ', h('em', null, t('dashboard.headCritical', { n: counts.critical }))),
+      h('p', { class: 'command__lead' }, t('dashboard.subtitle', { days: DAYS })),
+      h('ul', { class: 'command__levels', 'aria-label': t('dashboard.riskMix') },
+        ['critical', 'high', 'medium', 'low'].map((level) => h('li', null, h('span', { class: `dot tone-${LEVEL_TONE[level]}` }), t(`risk.level.${level}`), h('strong', null, String(counts[level]))))),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn btn--primary', href: '#/queue' }, icon('queue'), t('dashboard.openQueue')),
+        h('a', { class: 'btn', href: '#/queue?view=risk' }, t('dashboard.seeRisk')))),
+    h('div', { class: 'command__stage' }, shield, tip));
 }
 
 export const initials = (name) => name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();

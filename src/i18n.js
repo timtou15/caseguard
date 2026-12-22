@@ -47,6 +47,9 @@ export const en = {
 
   // Dashboard
   'dashboard.title': 'Operations overview',
+  'dashboard.headOpen': '{n} open cases.',
+  'dashboard.headCritical': '{n} critical.',
+  'dashboard.seeRisk': 'See high risk',
   'dashboard.subtitle': 'Service levels, quality and risk for the last {days} days, updated live.',
   'dashboard.openQueue': 'Open queue',
   'dashboard.vsPrevious': 'Change versus the previous period (percentage points)',
@@ -544,6 +547,9 @@ export const pt = {
   'form.choose': 'Escolha…',
 
   'dashboard.title': 'Visão geral da operação',
+  'dashboard.headOpen': '{n} casos abertos.',
+  'dashboard.headCritical': '{n} críticos.',
+  'dashboard.seeRisk': 'Ver alto risco',
   'dashboard.subtitle': 'Níveis de serviço, qualidade e risco dos últimos {days} dias, atualizados em tempo real.',
   'dashboard.openQueue': 'Abrir fila',
   'dashboard.vsPrevious': 'Variação em relação ao período anterior (pontos percentuais)',
