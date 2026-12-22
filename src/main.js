@@ -101,7 +101,10 @@ function render() {
   const scroll = window.scrollY;
   const draw = () => mount(app, ...shell(route));
   // Only real page changes cross-fade; live refreshes must stay invisible.
-  if (!sameRoute && lastRoute && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(draw);
+  if (!sameRoute && lastRoute && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // A quick second navigation skips the animation, not the drawing.
+    document.startViewTransition(draw).ready.catch(() => {});
+  }
   else draw();
   document.title = `${t(`nav.${route.name === 'case' ? 'queue' : route.name}`)} · CaseGuard`;
   if (sameRoute) window.scrollTo(0, scroll);
