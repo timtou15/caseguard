@@ -18,6 +18,6 @@ The living reference is [`design-system.html`](../design-system.html). It reads 
 
 ## 3D signature: the risk shield
 
-`src/ui/shield.js` turns the logo into a chart. The dim points draw the shield; each bright point is one open case, placed with the riskiest near the centre. Critical cases pulse. Hover names the case and click opens it. The same numbers are in the legend beside it, so the canvas is hidden from assistive technology.
+`src/ui/shield.js` turns the logo into a chart. The shield is cut into exactly one plate per open case: a Voronoi partition, relaxed until the plates have similar sizes. The riskiest cases take the central plates. Low-risk plates stay plain metal with a quiet edge, so the eye goes straight to the critical ones, which stand out and glow. Hover lifts a plate and names the case; click opens it. The same numbers are in the legend beside it, so the canvas is hidden from assistive technology.
 
-`src/ui/particles.js` is the renderer: raw WebGL, no dependencies, one canvas per session. It draws a still frame under `prefers-reduced-motion`, stops off-screen or in a background tab, and the band falls back to text when WebGL is missing.
+`src/ui/stage.js` is the WebGL canvas: no dependencies, one context per session. It draws a still frame under `prefers-reduced-motion`, stops off-screen or in a background tab, and the band falls back to text when WebGL is missing.

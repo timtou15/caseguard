@@ -41,7 +41,7 @@ function render() {
       h('div', { class: 'ds__row' }, badge('12 · Low', 'success'), badge('45 · Medium', 'warning'), badge('68 · High', 'orange'), badge('91 · Critical', 'danger'))),
     section('Typography', 'Geist with tight tracking at display sizes; Geist Mono for case IDs.', h('div', { class: 'ds__type' }, h('p', { class: 'command__title' }, '36 open cases.'), h('p', { class: 'page__title' }, 'Page title'), h('p', { class: 'command__lead' }, 'Lead text explains what the numbers below cover.'), h('p', { class: 'mono' }, 'CG-10658'))),
     section('Actions', 'One indigo button per view. Everything else is quiet.', h('div', { class: 'ds__row' }, h('button', { class: 'btn btn--primary' }, 'Open queue'), h('button', { class: 'btn' }, 'See high risk'), h('button', { class: 'btn', disabled: true }, 'Unavailable'), h('kbd', null, 'Ctrl K'))),
-    section('Risk shield', 'The 3D signature is a chart. Each bright point is an open case and its colour is the risk level. It rests when motion is reduced, off-screen or in a background tab.',
+    section('Risk shield', 'The 3D signature is a chart. The shield is cut into one plate per open case. The edge shows the risk level and critical plates glow. It rests when motion is reduced, off-screen or in a background tab.',
       h('div', { class: 'ds__stage' }, riskShield(Array.from({ length: 36 }, (_, i) => ({ id: `demo-${i}`, level: i < 4 ? 'critical' : i < 7 ? 'high' : i < 15 ? 'medium' : 'low' })), { onHover() {}, onPick() {} }))),
   );
 }

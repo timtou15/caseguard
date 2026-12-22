@@ -1,6 +1,6 @@
 {
   "name": "caseguard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Support & risk operations console: case queue with SLA tracking, explainable AML/KYC risk engine, sanctions screening, QA calibration and audit trail.",
   "type": "module",
   "private": true,

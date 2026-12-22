@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-22
+
+### Changed
+
+- The risk shield is now a solid object cut into one plate per open case (Voronoi partition, lit in WebGL). Critical plates stand out and glow; hover lifts a plate and names the case.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
