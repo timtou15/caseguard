@@ -37,10 +37,10 @@ export function lineChart({ labels, series, height = 220, ariaLabel }) {
     const points = serie.values.map((v, i) => `${x(i)},${y(v)}`);
     const area = `M${x(0)},${y(0)} L${points.join(' L')} L${x(serie.values.length - 1)},${y(0)} Z`;
     return s('g', null,
-      s('path', { d: area, fill: serie.color, opacity: 0.08 }),
-      s('polyline', { points: points.join(' '), fill: 'none', stroke: serie.color, 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+      s('path', { d: area, fill: serie.color, opacity: 0.05 }),
+      s('polyline', { points: points.join(' '), fill: 'none', stroke: serie.color, 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
       ...serie.values.map((v, i) =>
-        s('circle', { cx: x(i), cy: y(v), r: 3.5, fill: 'var(--surface)', stroke: serie.color, 'stroke-width': 2 },
+        s('circle', { cx: x(i), cy: y(v), r: 3, class: 'chart__point', fill: serie.color },
           s('title', null, `${labels[i]} · ${serie.name}: ${v}`)),
       ),
     );
@@ -59,7 +59,7 @@ export function lineChart({ labels, series, height = 220, ariaLabel }) {
 export function donutChart({ segments, centerLabel, ariaLabel }) {
   const size = 180;
   const r = 70;
-  const stroke = 22;
+  const stroke = 8;
   const c = 2 * Math.PI * r;
   const total = segments.reduce((a, x) => a + x.value, 0);
   let offset = 0;

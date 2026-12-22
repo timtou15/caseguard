@@ -65,6 +65,7 @@ function shell(route) {
         }, icon(item.icon), h('span', null, t(`nav.${item.name}`)), item.name === 'queue' ? h('span', { class: 'nav__count' }, String(openCount)) : null))),
       h('div', { class: 'sidebar__footer' },
         h('a', { class: 'nav__link', href: REPO_URL, target: '_blank', rel: 'noopener' }, icon('github'), h('span', null, t('app.source'))),
+        h('a', { class: 'nav__link', href: 'design-system.html' }, icon('book'), h('span', null, 'Design system')),
         h('p', { class: 'small muted' }, t('app.demoData'))),
     ),
     h('div', { class: 'main' },
@@ -98,7 +99,10 @@ function render() {
   const key = `${route.name}/${route.param ?? ''}`;
   const sameRoute = key === lastRoute;
   const scroll = window.scrollY;
-  mount(app, ...shell(route));
+  const draw = () => mount(app, ...shell(route));
+  // Only real page changes cross-fade; live refreshes must stay invisible.
+  if (!sameRoute && lastRoute && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(draw);
+  else draw();
   document.title = `${t(`nav.${route.name === 'case' ? 'queue' : route.name}`)} · CaseGuard`;
   if (sameRoute) window.scrollTo(0, scroll);
   else window.scrollTo(0, 0);

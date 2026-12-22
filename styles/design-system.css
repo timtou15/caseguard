@@ -1,0 +1,17 @@
+/* Layout of design-system.html only. Everything it shows comes from tokens.css. */
+.ds { max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; }
+.ds__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 72px; }
+.ds h1 { font: 550 var(--step-4) / 1.02 var(--font); letter-spacing: -0.035em; max-width: 14ch; }
+.ds__lead { margin: 20px 0 72px; max-width: 58ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-2); }
+.ds section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px 48px; padding: 44px 0; border-top: 1px solid var(--border); }
+.ds h2 { font: 550 1.375rem / 1.2 var(--font); letter-spacing: -0.02em; }
+.ds__note { margin-top: 8px; color: var(--text-2); line-height: 1.55; }
+.ds__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
+.ds__chip { height: 76px; border: 1px solid var(--border); border-radius: var(--radius); }
+.ds__swatches b { display: block; margin-top: 8px; font: 500 0.8125rem var(--mono); }
+.ds__swatches span { font-size: 0.8125rem; color: var(--text-2); }
+.ds__type p { margin: 0 0 18px; }
+.ds__swatches + .ds__row { margin-top: 24px; }
+.ds__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ds__stage { position: relative; height: 420px; }
+@media (max-width: 760px) { .ds section { grid-template-columns: minmax(0, 1fr); } .ds__top { margin-bottom: 40px; } .ds__stage { height: 300px; } }

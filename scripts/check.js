@@ -8,13 +8,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { en, pt } from '../src/i18n.js';
 import { RULES, RISK_LEVELS, RECOMMENDATIONS } from '../src/engine/risk.js';
 import { QA_CRITERIA } from '../src/engine/qa.js';
 import { CASE_TYPES, STATUSES, CHANNELS, DECISIONS, ESCALATION_TEAMS, POLICIES, AGENTS, KB_ARTICLES } from '../src/data/content.js';
 
 const errors = [];
-const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const root = fileURLToPath(new URL('..', import.meta.url));
 
 // 1. Same keys and placeholders ------------------------------------------------------
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');

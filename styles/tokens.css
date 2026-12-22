@@ -1,0 +1,91 @@
+/* ==========================================================================
+   CaseGuard design tokens — "instrument panel": near-black graphite, hairlines,
+   one indigo signal, and colour used only to mean risk. See docs/DESIGN.md and
+   the live reference at /design-system.html.
+   ========================================================================== */
+@font-face { font-family: "Geist"; src: url("../assets/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --font: "Geist", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "Geist Mono", "Cascadia Code", Consolas, monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --sidebar: 232px;
+  --t: 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --step-0: 0.8125rem;
+  --step-1: 0.9375rem;
+  --step-2: 1.125rem;
+  --step-3: 1.75rem;
+  --step-4: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --surface-2: #fafafb;
+  --surface-3: #eeeef2;
+  --border: #e4e4ea;
+  --border-strong: #cdced8;
+  --text: #0e0f14;
+  --text-2: #494c58;
+  --text-3: #656978;
+  --accent: #4b45d6;
+  --accent-strong: #3a34b8;
+  --accent-soft: #eeedfd;
+  --on-accent: #ffffff;
+  --success: #047857;
+  --success-soft: #e9f7f1;
+  --warning: #a04a05;
+  --warning-soft: #fdf5e4;
+  --orange: #c2410c;
+  --orange-soft: #fdf0e8;
+  --danger: #c81e1e;
+  --danger-soft: #fdeeee;
+  --info: #0369a1;
+  --info-soft: #ebf5fb;
+  --sidebar-bg: #0a0b0f;
+  --sidebar-text: #a5a8b4;
+  --sidebar-active: #1a1c24;
+  --field-dim: #a9abbb;
+  --field-edge: #4b45d6;
+  --shadow: 0 1px 2px rgb(14 15 20 / 0.04);
+  --shadow-lg: 0 32px 64px -24px rgb(14 15 20 / 0.35);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08090c;
+  --surface: #0f1015;
+  --surface-2: #14161c;
+  --surface-3: #1c1e26;
+  --border: #20222b;
+  --border-strong: #343743;
+  --text: #f1f1f4;
+  --text-2: #b1b4c0;
+  --text-3: #8c90a0;
+  --accent: #8f8bff;
+  --accent-strong: #aba8ff;
+  --accent-soft: #1b1a33;
+  --on-accent: #0a0a14;
+  --success: #3ecf9a;
+  --success-soft: #0e2620;
+  --warning: #f3b93f;
+  --warning-soft: #2a210d;
+  --orange: #fb8c45;
+  --orange-soft: #2d1b0f;
+  --danger: #ff6b6b;
+  --danger-soft: #2f1517;
+  --info: #5bb8f0;
+  --info-soft: #0f2230;
+  --sidebar-bg: #08090c;
+  --sidebar-text: #a0a3b0;
+  --sidebar-active: #16181f;
+  --field-dim: #565a72;
+  --field-edge: #8f8bff;
+  --shadow: none;
+  --shadow-lg: 0 40px 80px -20px rgb(0 0 0 / 0.8);
+}
+
