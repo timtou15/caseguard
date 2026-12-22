@@ -14,7 +14,7 @@
 
 ### [▶ Live demo](https://timtou15.github.io/caseguard/) · [Leia em português](README.pt-BR.md)
 
-<img src="docs/screenshots/dashboard.png" alt="CaseGuard operations dashboard" width="900">
+<img src="docs/demo.gif" alt="Walk-through: the risk shield, a critical case, the second approver, a rule change with its impact, and the audit trail" width="900">
 
 </div>
 

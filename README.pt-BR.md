@@ -13,7 +13,7 @@
 
 ### [▶ Demo ao vivo](https://timtou15.github.io/caseguard/) · [Read in English](README.md)
 
-<img src="docs/screenshots/dashboard.png" alt="Painel de operações do CaseGuard" width="900">
+<img src="docs/demo.pt-BR.gif" alt="Passeio pelo CaseGuard: escudo de risco, caso crítico, segundo aprovador, mudança de regra com impacto e trilha de auditoria" width="900">
 
 </div>
 
