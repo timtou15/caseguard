@@ -111,7 +111,7 @@ caseguard/
 │   └── views/              # One module per screen
 ├── tests/                  # node:test unit tests
 ├── scripts/                # Dev server and i18n / syntax quality gate
-└── docs/                   # Architecture, rules, ADRs, screenshots
+└── docs/                   # Architecture, rules, design, ADRs, screenshots
 ```
 
 ## Running locally
@@ -131,7 +131,7 @@ No `npm install` is needed: the project has zero dependencies.
 
 ## Quality
 
-- **32 unit tests**, 99% line coverage of the engine (`npm run test:coverage`).
+- **36 unit tests**, 99% line coverage of the engine (`npm run test:coverage`).
 - **CI on every push** (GitHub Actions, Node 22 and 24): tests + i18n/syntax gate.
 - **Continuous deployment** to GitHub Pages.
 - **i18n gate:** both languages must have exactly the same 470+ keys and placeholders.

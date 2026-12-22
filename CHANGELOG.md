@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- Risk shield: a WebGL chart on the dashboard where every bright point is an open case, coloured by risk. Hover names the case, click opens it.
+- Living design system at `/design-system.html`, which reads the real tokens and measures contrast.
+- Self-hosted Geist and Geist Mono; cross-fade between pages.
+
+### Changed
+
+- New visual identity: graphite surfaces, hairlines, one indigo signal, and colour that only means risk. Tokens moved to `styles/tokens.css`.
+- Light-theme status colours now meet WCAG AA.
+
+### Fixed
+
+- `npm run check` and `npm start` work when the folder path has spaces.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

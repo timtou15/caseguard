@@ -27,7 +27,7 @@ jobs:
       - name: Assemble site (only what the browser needs)
         run: |
           mkdir -p _site/docs
-          cp -r index.html src styles assets _site/
+          cp -r index.html design-system.html src styles assets _site/
           cp -r docs/screenshots _site/docs/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

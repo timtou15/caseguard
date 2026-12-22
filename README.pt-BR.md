@@ -62,7 +62,7 @@ Não precisa de `npm install`: o projeto não tem dependências.
 
 ## Qualidade
 
-- **32 testes unitários**, 99% de cobertura de linhas do motor.
+- **36 testes unitários**, 99% de cobertura de linhas do motor.
 - **CI a cada push** (GitHub Actions, Node 22 e 24) e **deploy contínuo** no GitHub Pages.
 - **Verificação de i18n:** os dois idiomas precisam ter exatamente as mesmas 470+ chaves.
 - **Acessibilidade:** landmarks semânticos, link "pular para o conteúdo", controles com rótulo, foco visível e `prefers-reduced-motion`.
