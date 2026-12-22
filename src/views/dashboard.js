@@ -6,6 +6,7 @@ import { getState, agents, caseRisk, customerById } from '../store.js';
 import { t } from '../i18n.js';
 import { riskShield } from '../ui/shield.js';
 import { navigate } from '../router.js';
+import { caseSubject, caseDescription, noteText, subjectSearchText } from '../ui/case-text.js';
 
 const DAYS = 14;
 
@@ -104,7 +105,7 @@ export function renderDashboard() {
                     h('span', { class: 'mono' }, c.id), ' ',
                     badge(c.priority, PRIORITY_TONE[c.priority]), ' ',
                     riskBadge(caseRisk(c)),
-                    h('span', { class: 'attention__subject' }, c.subject),
+                    h('span', { class: 'attention__subject' }, caseSubject(c)),
                     h('span', { class: 'muted small' }, customer.name),
                   ),
                   badge(due < 0 ? t('sla.overdueBy', { time: formatDuration(-due) }) : t('sla.dueIn', { time: formatDuration(due) }), SLA_TONE[sla.overall]),
@@ -142,7 +143,7 @@ const LEVEL_TONE = { low: 'success', medium: 'warning', high: 'orange', critical
 /** The state of the operation in one sentence, beside the live risk shield. */
 function commandBand(open, counts) {
   const tip = h('div', { class: 'webgl-tip', hidden: true });
-  const shield = riskShield(open.map((c) => ({ id: c.id, subject: c.subject, level: caseRisk(c).level })), {
+  const shield = riskShield(open.map((c) => ({ id: c.id, subject: caseSubject(c), level: caseRisk(c).level })), {
     onPick: (c) => navigate(`#/case/${c.id}`),
     onHover: (hit) => {
       tip.hidden = !hit;

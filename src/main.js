@@ -7,6 +7,7 @@ import { isOpen } from './engine/metrics.js';
 import { h, mount, icon, badge, toast, RISK_TONE } from './ui/dom.js';
 import { t, setLang, getLang, detectLang } from './i18n.js';
 import { parseRoute, navigate } from './router.js';
+import { caseSubject, caseDescription, noteText, subjectSearchText } from './ui/case-text.js';
 import { renderDashboard, initials } from './views/dashboard.js';
 import { renderQueue, queueKeydown } from './views/queue.js';
 import { renderCase } from './views/case.js';
@@ -127,10 +128,10 @@ function openPalette() {
       .filter((c) => {
         if (!q) return isOpen(c);
         const customer = customerById(c.customerId);
-        return [c.id, c.subject, customer.name, customer.id].some((v) => v.toLowerCase().includes(q));
+        return [c.id, subjectSearchText(c), customer.name, customer.id].some((v) => v.toLowerCase().includes(q));
       })
       .slice(0, 8)
-      .map((c) => ({ label: `${c.id} · ${c.subject}`, hint: customerById(c.customerId).name, href: `#/case/${c.id}`, risk: caseRisk(c) }));
+      .map((c) => ({ label: `${c.id} · ${caseSubject(c)}`, hint: customerById(c.customerId).name, href: `#/case/${c.id}`, risk: caseRisk(c) }));
     items = [...pages.filter((p) => !q || p.label.toLowerCase().includes(q)), ...cases];
     index = Math.min(index, Math.max(0, items.length - 1));
     list.replaceChildren(...(items.length

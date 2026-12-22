@@ -10,6 +10,7 @@ import { MACROS, POLICIES, PRIORITIES, ESCALATION_TEAMS } from '../data/content.
 import { t, getLang } from '../i18n.js';
 import { ruleEvidence, flaggedTransactions } from './shared.js';
 import { initials } from './dashboard.js';
+import { caseSubject, caseDescription, noteText, subjectSearchText } from '../ui/case-text.js';
 
 const RISK_TYPES = new Set(['transaction_alert', 'kyc_review', 'chargeback']);
 const MIN_JUSTIFICATION = 30;
@@ -41,7 +42,7 @@ export function renderCase(id) {
     h('header', { class: 'case-header' },
       h('div', null,
         h('p', { class: 'case-header__id mono' }, c.id, ' · ', t(`type.${c.type}`), ' · ', t(`channel.${c.channel}`)),
-        h('h1', { class: 'page__title' }, c.subject),
+        h('h1', { class: 'page__title' }, caseSubject(c)),
         h('div', { class: 'case-header__badges' },
           badge(t(`status.${c.status}`), STATUS_TONE[c.status]),
           badge(c.priority, PRIORITY_TONE[c.priority]),
@@ -97,7 +98,7 @@ function timeline(c, customer) {
       h('div', { class: 'timeline__head' },
         h('span', { class: 'avatar avatar--sm avatar--customer' }, initials(customer.name)),
         h('strong', null, customer.name), h('span', { class: 'muted small' }, fmt.dateTime(c.createdAt))),
-      h('p', { class: 'timeline__body' }, c.description)),
+      h('p', { class: 'timeline__body' }, caseDescription(c))),
     entries.map((entry) => {
       if (entry.kind === 'event') {
         const { e } = entry;
@@ -114,7 +115,7 @@ function timeline(c, customer) {
           h('strong', null, author?.name ?? n.author),
           badge(t(n.kind === 'note' ? 'case.internalNote' : 'case.replySent'), n.kind === 'note' ? 'warning' : 'accent'),
           h('span', { class: 'muted small' }, fmt.dateTime(n.ts))),
-        h('p', { class: 'timeline__body' }, n.text));
+        h('p', { class: 'timeline__body' }, noteText(n)));
     }),
   ));
 }

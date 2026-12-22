@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-22
+
+### Fixed
+
+- Case subjects, customer messages and the generated resolution note now follow the interface language. In Portuguese, the risk shield, queue, case page, QA and search no longer show them in English, and search finds a case in either language.
+
 ## [1.2.0] - 2026-12-22
 
 ### Changed

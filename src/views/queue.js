@@ -5,6 +5,7 @@ import { getState, caseRisk, customerById, agentById, assign, currentAgent } fro
 import { CASE_TYPES, PRIORITIES } from '../data/content.js';
 import { t } from '../i18n.js';
 import { navigate } from '../router.js';
+import { caseSubject, caseDescription, noteText, subjectSearchText } from '../ui/case-text.js';
 
 const VIEWS = {
   open: (c) => isOpen(c),
@@ -39,7 +40,7 @@ export function renderQueue(params) {
     .filter((x) => VIEWS[ui.view](x.c, x))
     .filter((x) => !ui.type || x.c.type === ui.type)
     .filter((x) => !ui.priority || x.c.priority === ui.priority)
-    .filter((x) => !q || [x.c.id, x.c.subject, x.customer.name, x.customer.id, x.customer.email].some((v) => v.toLowerCase().includes(q)))
+    .filter((x) => !q || [x.c.id, subjectSearchText(x.c), x.customer.name, x.customer.id, x.customer.email].some((v) => v.toLowerCase().includes(q)))
     .sort(ui.view === 'resolved' && ui.sort === 'sla' ? SORTERS.created : SORTERS[ui.sort]);
 
   ui.cursor = Math.min(ui.cursor, Math.max(0, rows.length - 1));
@@ -119,7 +120,7 @@ export function renderQueue(params) {
             })),
             h('td', null, h('a', { class: 'mono link', href: `#/case/${c.id}` }, c.id)),
             h('td', { class: 'cell-subject' },
-              h('span', { class: 'cell-subject__title' }, c.subject),
+              h('span', { class: 'cell-subject__title' }, caseSubject(c)),
               h('span', { class: 'muted small' }, `${customer.name} · ${t(`type.${c.type}`)} · ${t(`channel.${c.channel}`)}`),
             ),
             h('td', null, badge(c.priority, PRIORITY_TONE[c.priority])),

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { en, pt } from '../src/i18n.js';
 import { RULES, RISK_LEVELS, RECOMMENDATIONS } from '../src/engine/risk.js';
 import { QA_CRITERIA } from '../src/engine/qa.js';
+import { SUBJECTS, DESCRIPTIONS } from '../src/data/seed.js';
 import { CASE_TYPES, STATUSES, CHANNELS, DECISIONS, ESCALATION_TEAMS, POLICIES, AGENTS, KB_ARTICLES } from '../src/data/content.js';
 
 const errors = [];
@@ -51,6 +52,8 @@ for (const file of files) {
 const params = new Set(RULES.flatMap((r) => Object.keys(r.defaults.params)));
 const families = [
   ...CASE_TYPES.map((x) => `type.${x}`),
+  ...Object.entries(SUBJECTS).flatMap(([type, list]) => list.map((_, i) => `subject.${type}.${i}`)),
+  ...Object.keys(DESCRIPTIONS).map((type) => `description.${type}`),
   ...STATUSES.map((x) => `status.${x}`),
   ...CHANNELS.map((x) => `channel.${x}`),
   ...DECISIONS.map((x) => `decision.${x}`),

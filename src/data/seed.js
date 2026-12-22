@@ -40,7 +40,8 @@ const PRIORITY_BY_TYPE = {
   trust_safety: [['P1', 2], ['P2', 4], ['P3', 4]],
 };
 
-const SUBJECTS = {
+/** Canned case texts, in English. The UI shows them translated (see src/ui/case-text.js). */
+export const SUBJECTS = {
   transaction_alert: ['Automated alert: unusual outgoing activity', 'Monitoring alert: rapid movement of funds', 'Alert: transfers to new counterparties', 'Watchlist screening alert on recipient'],
   kyc_review: ['Proof of address review', 'Identity verification failed – manual review', 'Source of funds documents submitted', 'Periodic KYC refresh'],
   payment_issue: ['Transfer delayed for more than 48h', 'Payment returned by recipient bank', 'Wrong amount received by recipient', 'Card payment declined abroad'],
@@ -50,7 +51,7 @@ const SUBJECTS = {
   trust_safety: ['Report: profile impersonating our brand', 'Scam message reported by customer', 'Phishing link shared in payment reference'],
 };
 
-const DESCRIPTIONS = {
+export const DESCRIPTIONS = {
   transaction_alert: 'The monitoring system flagged the recent activity on this account for manual review.',
   kyc_review: 'The customer uploaded documents that need manual verification before limits can be restored.',
   payment_issue: 'The customer says the money has not arrived and the recipient is waiting for it.',

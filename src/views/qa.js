@@ -3,6 +3,7 @@ import { QA_CRITERIA, PASS_MARK, scoreReview, qaSummary } from '../engine/qa.js'
 import { getState, qaReviews, caseById, agentById, caseRisk, customerById, addQaReview, agents } from '../store.js';
 import { DECISIONS } from '../data/content.js';
 import { t } from '../i18n.js';
+import { caseSubject, caseDescription, noteText, subjectSearchText } from '../ui/case-text.js';
 
 const rerender = () => window.dispatchEvent(new Event('caseguard:render'));
 const form = { caseId: null, answers: {}, reviewerDecision: '' };
@@ -82,12 +83,12 @@ function reviewForm() {
   return card(t('qa.reviewing', { id: c.id }), h('div', { class: 'qa-form' },
     h('div', { class: 'qa-form__case' },
       h('dl', { class: 'dl' },
-        h('dt', null, t('qa.subject')), h('dd', null, h('a', { class: 'link', href: `#/case/${c.id}` }, c.subject)),
+        h('dt', null, t('qa.subject')), h('dd', null, h('a', { class: 'link', href: `#/case/${c.id}` }, caseSubject(c))),
         h('dt', null, t('case.customer')), h('dd', null, customer.name),
         h('dt', null, t('qa.agent')), h('dd', null, agentById(c.assignee)?.name ?? '—'),
         h('dt', null, t('case.outcome')), h('dd', null, t(`decision.${c.decision}`), ' · ', c.policy ?? ''),
         h('dt', null, t('qa.engine')), h('dd', null, `${risk.score} · ${t(`risk.level.${risk.level}`)} → ${t(`recommendation.${risk.recommendation}`)}`)),
-      lastNote ? h('blockquote', { class: 'quote' }, lastNote.text) : null,
+      lastNote ? h('blockquote', { class: 'quote' }, noteText(lastNote)) : null,
     ),
     h('div', { class: 'qa-form__criteria' },
       QA_CRITERIA.map((cr) => h('fieldset', { class: 'criterion' },
